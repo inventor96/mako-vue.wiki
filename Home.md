@@ -20,10 +20,11 @@ To start a new project with Mako-Vue, and doing development using Docker, you ca
 
    This will create a new directory named `your-project-name` with the Mako-Vue boilerplate set up. Composer will automatically run the post-create-project scripts to generate some initial configuration values, and to prompt you to run the Docker network setup script.
 
-1. Install Node.js dependencies:
+1. *Optional:* Install Node.js dependencies:
    ```bash
    npm install
    ```
+   **NOTE:** The frontend container will automatically run `npm install` if the `node_modules` directory is missing when it starts.
 
 1. Run the development server:
    ```bash
@@ -32,8 +33,7 @@ To start a new project with Mako-Vue, and doing development using Docker, you ca
 
 1. Access the application in your browser at `http://<your-domain>`.
 
-### Alternatives
-#### No Composer on Host
+### No Composer on Host
 If you don't have Composer installed on your host machine, you can still create a new project with the following steps:
 
 1. Check prerequisites as described above, with the exception of Composer.
@@ -54,9 +54,3 @@ If you don't have Composer installed on your host machine, you can still create 
    docker compose exec backend composer install
    docker compose exec backend composer run-script post-create-project-cmd
    ```
-
-#### No NPM on Host
-If you don't have NPM installed on your host machine, you can install the Node.js dependencies inside the Docker container:
-```bash
-docker compose exec frontend npm install
-```
