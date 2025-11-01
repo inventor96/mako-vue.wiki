@@ -16,4 +16,4 @@ To ensure seamless interaction between the host and container file systems in a 
 ## Local Networking
 The Docker configuration utilizes host networking to allow the use of local domain names for accessing the application. (e.g. `http://myapp.test`) This enables developers to work with familiar URLs without needing to configure port forwarding or reverse proxies. The setup also allows multiple Mako-Vue projects to run concurrently on the same host without port conflicts. This is achieved by leveraging separate loopback addresses and unique local domain names for each project.
 
-To best configure the local networking, you should run the script at `docker/config_network.sh` to automatically select the next available loopback address, and set up the necessary entries in your `/etc/hosts` file.
+To best configure the local networking, you should run the `php app/reactor post-create-project` command after creating a new project or cloning an existing one. This command will guide you through setting up unique domain names and ports for your project, ensuring that it does not conflict with other Mako-Vue projects running on the same host.

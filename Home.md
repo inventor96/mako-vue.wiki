@@ -47,10 +47,27 @@ If you don't have Composer installed on your host machine, you can still create 
    rm -rf .git
    ```
 
-1. Run the `./docker/config_network.sh` script to set up the Docker network and domain name.
-
 1. Inside Docker, install the Composer dependencies, and run the post-create-project scripts:
    ```bash
    docker compose exec backend composer install
    docker compose exec backend composer run-script post-create-project-cmd
    ```
+
+## Setting Up Existing Project
+If you're setting up an existing Mako-Vue project on a new machine, after cloning the repo (or otherwise downloading it to your machine) just run:
+
+```bash
+composer install
+npm install
+php app/reactor post-create-project
+docker-compose up --build
+```
+
+Or if you don't have Composer and/or NPM on your host:
+
+```bash
+docker compose exec backend composer install
+docker compose exec frontend npm install
+docker compose exec backend php app/reactor post-create-project
+docker-compose up --build
+```
