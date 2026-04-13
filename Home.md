@@ -10,6 +10,7 @@ To start a new project with Mako-Vue, and doing development using Docker, you ca
 1. Check prerequisites:
    - Ensure you have [Docker](https://www.docker.com/get-started) and [Docker Compose](https://docs.docker.com/compose/install/) installed on your machine.
    - If you plan to use privileged ports (e.g. 80) on your host with the Docker setup, make sure you have the necessary permissions, or run Docker with elevated privileges.
+   - Ensure [`mkcert`](https://github.com/FiloSottile/mkcert) is installed and configured (i.e. you've run `mkcert -install`)
    - Make sure you have Composer and NPM installed to create the project. (See below if you don't have one or both on your host.)
 
 1. Create the project:
@@ -18,7 +19,7 @@ To start a new project with Mako-Vue, and doing development using Docker, you ca
    cd your-project-name
    ```
 
-   This will create a new directory named `your-project-name` with the Mako-Vue boilerplate set up. Composer will automatically run the post-create-project scripts to generate some initial configuration values, and to prompt you to run the Docker network setup script.
+   This will create a new directory named `your-project-name` with the Mako-Vue boilerplate set up. Composer will automatically run the post-create-project scripts to generate some initial configuration values, and guide you through the networking setup.
 
 1. *Optional:* Install Node.js dependencies:
    ```bash
@@ -33,24 +34,14 @@ To start a new project with Mako-Vue, and doing development using Docker, you ca
 
 1. Access the application in your browser at `http://<your-domain>`.
 
-### No Composer on Host
-If you don't have Composer installed on your host machine, you can still create a new project with the following steps:
+### Incompatible Host Environment
+If running the composer command on your host is unavailable for whatever reason (e.g. it's not installed, you have an incompatible PHP version, etc.), you can still create a new project with the following steps:
 
 1. Check prerequisites as described above, with the exception of Composer.
 
-1. Download the Mako-Vue boilerplate as a ZIP file from the [latest release on GitHub](https://github.com/inventor96/mako-vue/releases).  
-   **OR**  
-   Clone the repository using Git and remove the boilerplate Git history:
+1. Run the `setup.sh` script to use ephemeral containers to get things started:
    ```bash
-   git clone https://github.com/inventor96/mako-vue.git your-project-name
-   cd your-project-name
-   rm -rf .git
-   ```
-
-1. Inside Docker, install the Composer dependencies, and run the post-create-project scripts:
-   ```bash
-   docker compose exec backend composer install
-   docker compose exec backend composer run-script post-create-project-cmd
+   curl -sLo /tmp/setup.sh https://raw.githubusercontent.com/inventor96/mako-vue/refs/heads/main/setup.sh && bash /tmp/setup.sh your-project-name
    ```
 
 ## Setting Up Existing Project
