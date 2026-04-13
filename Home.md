@@ -39,7 +39,7 @@ If running the composer command on your host is unavailable for whatever reason 
 
 1. Check prerequisites as described above, with the exception of Composer.
 
-1. Run the `setup.sh` script to use ephemeral containers to get things started:
+1. Run the [`setup.sh`](https://github.com/inventor96/mako-vue/blob/main/setup.sh) script to use ephemeral containers to get things started:
    ```bash
    curl -sLo /tmp/setup.sh https://raw.githubusercontent.com/inventor96/mako-vue/refs/heads/main/setup.sh && bash /tmp/setup.sh your-project-name
    ```
